@@ -1,0 +1,861 @@
+/* Universal Box-Sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Base HTML & Body Styles */
+html, body {
+    height: 100%;
+    width: 100%;
+    background-color: #F3FBF5;
+    font-family: "Open Sans", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: auto;
+}
+
+/* Header */
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 10vh;
+    background-color: #DDF0ED;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Changed to space-between for mobile */
+    padding: 0 2%;
+    z-index: 100;
+}
+
+.logo {
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 8vh;
+    width: auto;
+    display: block;
+}
+
+.header_menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 25%;
+    height: 100%;
+    margin-left: 2.5vw;
+    font-size: 1.2rem;
+    font-weight: 595;
+    color: #2c3e50;
+}
+
+.header_menu a {
+    text-decoration: none;
+    color: #2c3e50;
+    transition: color 0.3s ease;
+}
+
+.header_menu a:hover {
+    color: #1C87DD;
+}
+
+/* Main Content Wrapper */
+.main-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 10vh;
+    min-height: 90vh;
+}
+
+/* Main Section */
+.main {
+    width: 90%;
+    height: 86vh;
+    min-height: 65vh;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+}
+
+/* Left Section */
+.m_left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    background-color: #fff;
+}
+
+.m_left_top {
+    width: 100%;
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.m_left_top img {
+    max-width: 95%;
+    height: auto;
+    display: block;
+}
+
+.m_left_top::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    background: radial-gradient(circle, transparent 0%, white 100%);
+}
+
+.m_left_down h1 {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+}
+
+.m_left_down h3 {
+    font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+    font-weight: 500;
+    color: #555;
+    margin: 0;
+}
+
+/* Right Section */
+.m_right {
+    flex: 1;
+    background-color: #D6F0E4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+    justify-content: center;
+    text-align: center;
+}
+
+.m_right_top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.m_right_top img {
+    width: clamp(50px, 8vw, 80px);
+    height: auto;
+    margin-bottom: 1rem;
+}
+
+.m_right_top h1 {
+    font-size: clamp(1.2rem, 2vw, 1.8rem);
+    font-weight: 580;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+}
+
+.m_right_top h4 {
+    font-size: clamp(0.8rem, 1.3vw, 1.1rem);
+    font-weight: 400;
+    color: #666;
+    margin: 0;
+}
+
+/* Login Form Area */
+.login-form-area {
+    width: 100%;
+    max-width: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.input-group {
+    position: relative;
+    width: 100%;
+}
+
+.input-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    font-size: 1em;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 0.8rem 1.2rem 0.8rem 3.5rem;
+    border: 1px solid #ccc;
+    border-radius: 1.5em;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+    background-color: #ffffff;
+}
+
+.input-group input:focus {
+    border-color: #1C87DD;
+}
+
+.m_right_down_options {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.remember-forgot-group {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.02rem;
+}
+
+.m_right_down_chekbox {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #666;
+    font-weight: 550;
+}
+
+.m_right_down_chekbox input[type="checkbox"] {
+    accent-color: #1C87DD;
+}
+
+.m_left_down_forgot a {
+    text-decoration: none;
+    color: #1C87DD;
+    font-weight: 550;
+}
+
+.m_left_down_forgot a:hover {
+    text-decoration: underline;
+}
+
+.m_right_down_submit {
+    width: 100%;
+}
+
+.m_right_down_submit button {
+    width: 50%;
+    padding: 0.8rem 0;
+    background-color: #1C87DD;
+    color: white;
+    border: none;
+    border-radius: 1.5em;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.m_right_down_submit button:hover {
+    background-color: #156bb3;
+    transform: translateY(-2px);
+}
+
+.m_right_down_signup {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: larger;
+}
+
+.m_right_down_signup .account_text {
+    font-weight: 550;
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+
+.m_right_down_signup a {
+    text-decoration: none;
+    color: #1C87DD;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.m_right_down_signup a:hover {
+    text-decoration: underline;
+}
+
+/* Role Toggle */
+.role-toggle {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    width: 100%;
+}
+
+.role-btn {
+    padding: 0.5rem 1rem;
+    border: 2px solid #1C87DD;
+    background-color: white;
+    color: #1C87DD;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 40%;
+    font-size: medium;
+}
+
+.role-btn:hover {
+    background-color: #e6f3ff;
+}
+
+.role-btn.active {
+    background-color: #1C87DD;
+    color: white;
+}
+
+/* ====== MOBILE RESPONSIVE STYLES ====== */
+
+/* Hide mobile elements by default on desktop */
+.menu-icon {
+    display: none; /* Hidden on desktop */
+}
+
+.mobile-menu {
+    display: none; /* Hidden by default */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+.mobile-menu-content {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 70%;
+    max-width: 250px;
+    height: 100%;
+    background-color: #ffffff;
+    box-shadow: -5px 0 20px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1rem;
+    gap: 1.5rem;
+    transform: translateX(100%); /* Start off-screen */
+    transition: transform 0.3s ease;
+}
+
+.mobile-menu.active .mobile-menu-content {
+    transform: translateX(0); /* Slide in */
+}
+
+.mobile-menu-content a {
+    text-decoration: none;
+    color: #2c3e50;
+    font-size: 1.2rem;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.mobile-menu-content a:hover {
+    color: #1C87DD;
+}
+
+.close-icon {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 1.6rem;
+    color: #3fb1a1;
+    cursor: pointer;
+}
+
+/* Media Query for Tablets and Mobile */
+@media (max-width: 932px) {
+    /* --- Adjust Header --- */
+    header {
+        height: 7vh;
+        padding: 0 5%;
+    }
+
+    .logo img {
+        height: 6vh;
+    }
+
+    /* Show hamburger icon, hide desktop menu */
+    .menu-icon {
+        display: block; /* Visible on mobile */
+        font-size: 1.7rem;
+        color: #3fb1a1;
+        cursor: pointer;
+    }
+
+    .header_menu {
+        display: none; /* Hidden on mobile */
+    }
+/* Universal Box-Sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Base HTML & Body Styles */
+html, body {
+    height: 100%;
+    width: 100%;
+    background-color: #F3FBF5;
+    font-family: "Open Sans", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: auto;
+}
+
+/* Header */
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 8vh; /* Reduced height for mobile */
+    background-color: #DDF0ED;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    z-index: 100;
+}
+
+.logo {
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 6vh; /* Adjusted for mobile */
+    width: auto;
+    display: block;
+}
+
+.header_menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 25%;
+    height: 100%;
+    margin-left: 2.5vw;
+    font-size: 1.2rem;
+    font-weight: 595;
+    color: #2c3e50;
+}
+
+.header_menu a {
+    text-decoration: none;
+    color: #2c3e50;
+    transition: color 0.3s ease;
+}
+
+.header_menu a:hover {
+    color: #1C87DD;
+}
+
+/* Main Content Wrapper */
+.main-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 8vh; /* Adjusted for smaller header */
+    min-height: 92vh; /* Adjusted */
+}
+
+/* Main Section */
+.main {
+    width: 95%; /* Increased width for mobile */
+    height: auto; /* Changed to auto for content-based height */
+    min-height: 80vh; /* Minimum height */
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column; /* Changed to column for mobile */
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+/* Left Section - Hidden on Mobile */
+.m_left {
+    display: none; /* Hidden on mobile */
+}
+
+/* Right Section */
+.m_right {
+    flex: 1; /* Takes full width on mobile */
+    background-color: #D6F0E4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem; /* Reduced padding */
+    justify-content: flex-start; /* Changed from center */
+    text-align: center;
+}
+
+.m_right_top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 1.5rem; /* Reduced margin */
+}
+
+.m_right_top img {
+    width: 60px; /* Fixed size for mobile */
+    height: auto;
+    margin-bottom: 1rem;
+}
+
+.m_right_top h1 {
+    font-size: 1.5rem; /* Fixed size for mobile */
+    font-weight: 580;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+}
+
+.m_right_top h4 {
+    font-size: 1rem; /* Fixed size for mobile */
+    font-weight: 400;
+    color: #666;
+    margin: 0;
+}
+
+/* Login Form Area */
+.login-form-area {
+    width: 100%;
+    max-width: 300px; /* Reduced max-width */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem; /* Reduced gap */
+}
+
+/* Role Toggle */
+.role-toggle {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem; /* Reduced gap */
+    margin-bottom: 1rem;
+    width: 100%;
+}
+
+.role-btn {
+    padding: 0.4rem 0.8rem; /* Reduced padding */
+    border: 2px solid #1C87DD;
+    background-color: white;
+    color: #1C87DD;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 30%; /* Reduced width */
+    font-size: 0.9rem; /* Reduced font size */
+}
+
+.role-btn:hover {
+    background-color: #e6f3ff;
+}
+
+.role-btn.active {
+    background-color: #1C87DD;
+    color: white;
+}
+
+/* Input Groups */
+.input-group {
+    position: relative;
+    width: 100%;
+    margin-bottom: 0.5rem; /* Added margin */
+}
+
+.input-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    font-size: 0.9em; /* Reduced size */
+}
+
+.input-group input {
+    width: 100%;
+    padding: 0.8rem 1.2rem 0.8rem 3.5rem;
+    border: 1px solid #ccc;
+    border-radius: 1.5em;
+    font-size: 0.95rem; /* Reduced font size */
+    outline: none;
+    transition: border-color 0.3s;
+    background-color: #ffffff;
+}
+
+.input-group input:focus {
+    border-color: #1C87DD;
+}
+
+/* Options Section */
+.m_right_down_options {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem; /* Reduced gap */
+}
+
+.remember-forgot-group {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem; /* Reduced font size */
+}
+
+.m_right_down_chekbox {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #666;
+    font-weight: 550;
+}
+
+.m_right_down_chekbox input[type="checkbox"] {
+    accent-color: #1C87DD;
+}
+
+.m_left_down_forgot a {
+    text-decoration: none;
+    color: #1C87DD;
+    font-weight: 550;
+}
+
+.m_left_down_forgot a:hover {
+    text-decoration: underline;
+}
+
+.m_right_down_submit {
+    width: 100%;
+}
+
+.m_right_down_submit button {
+    width: 70%; /* Increased width for better touch target */
+    padding: 0.8rem 0;
+    background-color: #1C87DD;
+    color: white;
+    border: none;
+    border-radius: 1.5em;
+    font-size: 1rem; /* Adjusted font size */
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.m_right_down_submit button:hover {
+    background-color: #156bb3;
+    transform: translateY(-2px);
+}
+
+/* Signup Section */
+.m_right_down_signup {
+    margin-top: 1.5rem; /* Reduced margin */
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.95rem; /* Reduced font size */
+}
+
+.m_right_down_signup .account_text {
+    font-weight: 550;
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+
+.m_right_down_signup a {
+    text-decoration: none;
+    color: #1C87DD;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.m_right_down_signup a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile Menu */
+.menu-icon {
+    display: block; /* Visible on mobile */
+    font-size: 1.5rem;
+    color: #3fb1a1;
+    cursor: pointer;
+}
+
+.mobile-menu {
+    display: none; /* Hidden by default */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+.mobile-menu.active {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.mobile-menu-content {
+    width: 70%;
+    max-width: 250px;
+    height: 100%;
+    background-color: #ffffff;
+    box-shadow: -5px 0 20px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1rem;
+    gap: 1.5rem;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+}
+
+.mobile-menu.active .mobile-menu-content {
+    transform: translateX(0);
+}
+
+.mobile-menu-content a {
+    text-decoration: none;
+    color: #2c3e50;
+    font-size: 1.2rem;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.mobile-menu-content a:hover {
+    color: #1C87DD;
+}
+
+.close-icon {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 1.6rem;
+    color: #3fb1a1;
+    cursor: pointer;
+}
+
+/* Desktop View */
+@media (min-width: 933px) {
+    /* Reset for desktop */
+    .main-wrapper {
+        padding-top: 10vh;
+        min-height: 90vh;
+    }
+    
+    .main {
+        width: 90%;
+        height: 86vh;
+        min-height: 65vh;
+        flex-direction: row;
+    }
+    
+    .m_left {
+        display: flex;
+        flex: 1;
+    }
+    
+    .m_right {
+        flex: 1;
+        padding: 2rem;
+        justify-content: center;
+    }
+    
+    .m_right_top img {
+        width: clamp(50px, 8vw, 80px);
+    }
+    
+    .m_right_top h1 {
+        font-size: clamp(1.2rem, 2vw, 1.8rem);
+    }
+    
+    .m_right_top h4 {
+        font-size: clamp(0.8rem, 1.3vw, 1.1rem);
+    }
+    
+    .login-form-area {
+        max-width: 350px;
+        gap: 1.5rem;
+    }
+    
+    .role-toggle {
+        gap: 1rem;
+    }
+    
+    .role-btn {
+        width: 40%;
+        font-size: medium;
+        padding: 0.5rem 1rem;
+    }
+    
+    .input-group input {
+        font-size: 1rem;
+    }
+    
+    .remember-forgot-group {
+        font-size: 1.02rem;
+    }
+    
+    .m_right_down_submit button {
+        width: 50%;
+        font-size: 1.1rem;
+    }
+    
+    .m_right_down_signup {
+        font-size: larger;
+    }
+    
+    .menu-icon {
+        display: none;
+    }
+    
+    .header_menu {
+        display: flex;
+    }
+    
+    .logo img {
+        height: 8vh;
+    }
+    
+    header {
+        height: 10vh;
+    }
+}

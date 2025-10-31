@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare Patient Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #93c5fd;
+            --primary-dark: #1d4ed8;
+            --secondary: #4c1d95;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --danger: #dc2626;
+            --success: #16a34a;
+            --warning: #f59e0b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f9ff;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border: 2px solid white;
+        }
+
+        .app-content {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 1.5rem;
+            padding: 1.5rem 0;
+        }
+
+        .sidebar {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 500;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .dashboard {
+            padding: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        .welcome-card {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .welcome-card h1 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-card p {
+            font-size: 1.1rem;
+            color: var(--dark);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .card-title i {
+            font-size: 1.4rem;
+        }
+
+        .appointment-card {
+            background: linear-gradient(to right, #f0fdf4, #dcfce7);
+        }
+
+        .records-card {
+            background: linear-gradient(to right, #eff6ff, #dbeafe);
+        }
+
+        .prescription-card {
+            background: linear-gradient(to right, #fdf2f8, #fce7f3);
+        }
+
+        .emergency-card {
+            background: linear-gradient(to right, #fef2f2, #fee2e2);
+        }
+
+        .appointment-list {
+            list-style: none;
+        }
+
+        .appointment-item {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .appointment-item:last-child {
+            border-bottom: none;
+        }
+
+        .time {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .location {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 0.3rem 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .message-banner {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .success-banner {
+            background: #dcfce7;
+            color: var(--success);
+            border: 1px solid #bbf7d0;
+        }
+
+        .danger-banner {
+            background: #fee2e2;
+            color: var(--danger);
+            border: 1px solid #fecaca;
+        }
+
+        .records-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .record-item {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            background: #f8fafc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .record-date {
+            font-weight: bold;
+        }
+
+        .record-type {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+        }
+
+        .prescription-item {
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .prescription-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .med-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .refill-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+        }
+
+        .status-active {
+            background: #dcfce7;
+            color: var(--success);
+        }
+
+        .status-expired {
+            background: #fee2e2;
+            color: var(--danger);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .view-all {
+            display: block;
+            margin-top: 1rem;
+            text-align: right;
+            color: var(--primary);
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .view-all:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .app-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                margin-bottom: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .user-info span {
+                display: none;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .appointment-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .user-info {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .dashboard {
+                padding: 1.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-hospital"></i>
+                    <span>MediCare Hospital</span>
+                </div>
+                <div class="user-info">
+                    <span>Welcome back, Sarah Johnson!</span>
+                    <div class="avatar">SJ</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="app-content">
+            <div class="sidebar">
+                <ul class="nav-menu">
+                    <li class="nav-item active" data-target="dashboard-view">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </li>
+                    <li class="nav-item" data-target="appointment-view">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Appointments</span>
+                    </li>
+                    <li class="nav-item" data-target="records-view">
+                        <i class="fas fa-file-medical"></i>
+                        <span>Medical Records</span>
+                    </li>
+                    <li class="nav-item" data-target="prescription-view">
+                        <i class="fas fa-prescription"></i>
+                        <span>Prescriptions</span>
+                    </li>
+                    <li class="nav-item">
+                        <i class="fas fa-comments"></i>
+                        <span>Messages</span>
+                    </li>
+                    <li class="nav-item">
+                        <i class="fas fa-user-md"></i>
+                        <span>My Providers</span>
+                    </li>
+                    <li class="nav-item">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </li>
+                    <li class="nav-item">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Sign Out</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <main class="main-content">
+                <!-- Dashboard View -->
+                <div id="dashboard-view" class="dashboard">
+                    <div class="welcome-card">
+                        <h1>Welcome to your Patient Portal, Sarah!</h1>
+                        <p>Here you can manage your appointments, view medical records, request prescription refills, and communicate with your healthcare team.</p>
+                    </div>
+                    
+                    <h2 class="section-title">Your Upcoming Appointments</h2>
+                    <ul class="appointment-list">
+                        <li class="appointment-item">
+                            <div>
+                                <div class="time">Today, 10:30 AM</div>
+                                <div>Dr. Michael Chen - Cardiology</div>
+                                <div class="location">Main Hospital, Floor 3, Room 312</div>
+                            </div>
+                            <button class="btn btn-sm btn-primary">Check in</button>
+                        </li>
+                        <li class="appointment-item">
+                            <div>
+                                <div class="time">May 25, 2023 - 2:15 PM</div>
+                                <div>Dr. Jennifer Martinez - Primary Care</div>
+                                <div class="location">West Clinic, Room 105</div>
+                            </div>
+                            <button class="btn btn-sm btn-warning">Reschedule</button>
+                        </li>
+                        <li class="appointment-item">
+                            <div>
+                                <div class="time">June 2, 2023 - 9:00 AM</div>
+                                <div>Physiotherapy Session</div>
+                                <div class="location">Rehabilitation Center</div>
+                            </div>
+                            <button class="btn btn-sm btn-warning">Reschedule</button>
+                        </li>
+                    </ul>
+                    
+                    <h2 class="section-title" style="margin-top: 2rem;">Quick Actions</h2>
+                    <div class="card-grid">
+                        <div class="card appointment-card">
+                            <div class="card-title">
+                                <i class="fas fa-calendar-plus"></i>
+                                <span>Schedule Appointment</span>
+                            </div>
+                            <p>Book a new appointment with your healthcare provider</p>
+                            <button class="btn btn-primary" id="schedule-btn">Schedule Now</button>
+                        </div>
+                        
+                        <div class="card records-card">
+                            <div class="card-title">
+                                <i class="fas fa-file-medical"></i>
+                                <span>View Medical Records</span>
+                            </div>
+                            <p>Access your test results and medical history</p>
+                            <button class="btn btn-primary" id="records-btn">View Records</button>
+                        </div>
+                        
+                        <div class="card prescription-card">
+                            <div class="card-title">
+                                <i class="fas fa-prescription-bottle"></i>
+                                <span>Request Prescription Refill</span>
+                            </div>
+                            <p>Request a refill for your current prescriptions</p>
+                            <button class="btn btn-primary" id="refill-btn">Request Refill</button>
+                        </div>
+                        
+                        <div class="card emergency-card">
+                            <div class="card-title">
+                                <i class="fas fa-phone-alt"></i>
+                                <span>Emergency Contacts</span>
+                            </div>
+                            <p>24/7 Emergency Line: (555) 123-4567</p>
+                            <p>Hospital Main: (555) 555-1000</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Appointments View -->
+                <div id="appointment-view" class="dashboard hidden">
+                    <h1 class="section-title">Manage Appointments</h1>
+                    
+                    <div class="message-banner success-banner hidden" id="appointment-success">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Your appointment has been scheduled successfully!</span>
+                    </div>
+                    
+                    <div class="card">
+                        <h2 class="section-title">Book New Appointment</h2>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Department</label>
+                                <select class="form-input">
+                                    <option>Primary Care</option>
+                                    <option>Cardiology</option>
+                                    <option>Orthopedics</option>
+                                    <option>Neurology</option>
+                                    <option>Dermatology</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Provider</label>
+                                <select class="form-input">
+                                    <option>Select a department first</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Date</label>
+                                <input type="date" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Time</label>
+                                <select class="form-input">
+                                    <option>9:00 AM</option>
+                                    <option>9:30 AM</option>
+                                    <option>10:00 AM</option>
+                                    <option>10:30 AM</option>
+                                    <option>11:00 AM</option>
+                                    <option>1:00 PM</option>
+                                    <option>1:30 PM</option>
+                                    <option>2:00 PM</option>
+                                    <option>2:30 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Reason for visit</label>
+                            <textarea class="form-input" rows="3" placeholder="Please describe your symptoms or reason for scheduling..."></textarea>
+                        </div>
+                        
+                        <button class="btn btn-primary">Schedule Appointment</button>
+                    </div>
+                    
+                    <div class="card" style="margin-top: 2rem;">
+                        <h2 class="section-title">Upcoming Appointments</h2>
+                        <ul class="appointment-list">
+                            <li class="appointment-item">
+                                <div>
+                                    <div class="time">May 25, 2023 - 2:15 PM</div>
+                                    <div>Dr. Jennifer Martinez - Primary Care</div>
+                                    <div class="location">West Clinic, Room 105</div>
+                                </div>
+                                <div>
+                                    <button class="btn btn-sm btn-warning">Reschedule</button>
+                                    <button class="btn btn-sm btn-danger">Cancel</button>
+                                </div>
+                            </li>
+                            <li class="appointment-item">
+                                <div>
+                                    <div class="time">June 2, 2023 - 9:00 AM</div>
+                                    <div>Physiotherapy Session</div>
+                                    <div class="location">Rehabilitation Center</div>
+                                </div>
+                                <div>
+                                    <button class="btn btn-sm btn-warning">Reschedule</button>
+                                    <button class="btn btn-sm btn-danger">Cancel</button>
+                                </div>
+                            </li>
+                            <li class="appointment-item">
+                                <div>
+                                    <div class="time">June 12, 2023 - 10:45 AM</div>
+                                    <div>Dr. Robert Kim - Cardiology</div>
+                                    <div class="location">Main Hospital, Floor 3, Room 315</div>
+                                </div>
+                                <div>
+                                    <button class="btn btn-sm btn-warning">Reschedule</button>
+                                    <button class="btn btn-sm btn-danger">Cancel</button>
+                                </div>
+                            </li>
+                        </ul>
+                        <a href="#" class="view-all">View past appointments</a>
+                    </div>
+                </div>
+                
+                <!-- Medical Records View -->
+                <div id="records-view" class="dashboard hidden">
+                    <h1 class="section-title">Medical Records</h1>
+                    
+                    <div class="card">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Record Type</label>
+                                <select class="form-input">
+                                    <option>All Record Types</option>
+                                    <option>Lab Results</option>
+                                    <option>Imaging Reports</option>
+                                    <option>Visit Summaries</option>
+                                    <option>Vaccination Records</option>
+                                    <option>Surgical Reports</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Date Range</label>
+                                <select class="form-input">
+                                    <option>All Dates</option>
+                                    <option>Past 30 Days</option>
+                                    <option>Past 6 Months</option>
+                                    <option>Past Year</option>
+                                    <option>Custom Range</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <h2 class="section-title" style="margin-top: 2rem;">Available Records</h2>
+                        <div class="records-list">
+                            <div class="record-item">
+                                <div>
+                                    <div class="record-date">May 15, 2023</div>
+                                    <div>Complete Blood Count Results</div>
+                                </div>
+                                <div class="record-type">Lab Results</div>
+                            </div>
+                            <div class="record-item">
+                                <div>
+                                    <div class="record-date">May 10, 2023</div>
+                                    <div>Chest X-Ray Report</div>
+                                </div>
+                                <div class="record-type">Imaging</div>
+                            </div>
+                            <div class="record-item">
+                                <div>
+                                    <div class="record-date">April 22, 2023</div>
+                                    <div>Cardiology Consultation Note</div>
+                                </div>
+                                <div class="record-type">Visit Summary</div>
+                            </div>
+                            <div class="record-item">
+                                <div>
+                                    <div class="record-date">March 15, 2023</div>
+                                    <div>Annual Physical Examination Report</div>
+                                </div>
+                                <div class="record-type">Visit Summary</div>
+                            </div>
+                            <div class="record-item">
+                                <div>
+                                    <div class="record-date">February 1, 2023</div>
+                                    <div>Flu Vaccination Record</div>
+                                </div>
+                                <div class="record-type">Vaccination</div>
+                            </div>
+                            <div class="record-item">
+                                <div>
+                                    <div class="record-date">January 20, 2023</div>
+                                    <div>Cardiac Stress Test Results</div>
+                                </div>
+                                <div class="record-type">Lab Results</div>
+                            </div>
+                        </div>
+                        <a href="#" class="view-all">Download all records</a>
+                    </div>
+                </div>
+                
+                <!-- Prescriptions View -->
+                <div id="prescription-view" class="dashboard hidden">
+                    <h1 class="section-title">Prescription Management</h1>
+                    
+                    <div class="message-banner success-banner hidden" id="refill-success">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Your refill request has been submitted successfully!</span>
+                    </div>
+                    
+                    <div class="card">
+                        <h2 class="section-title">Active Prescriptions</h2>
+                        <div class="prescription-item">
+                            <div class="prescription-header">
+                                <span class="med-name">Lisinopril 10mg Tablets</span>
+                                <span class="refill-status status-active">Active</span>
+                            </div>
+                            <p>Dosage: Take 1 tablet daily</p>
+                            <p>Prescribed by: Dr. Jennifer Martinez</p>
+                            <p>Last Filled: May 5, 2023</p>
+                            <p>Refills Remaining: 2</p>
+                            <button class="btn btn-sm btn-primary refill-btn">Request Refill</button>
+                        </div>
+                        
+                        <div class="prescription-item">
+                            <div class="prescription-header">
+                                <span class="med-name">Atorvastatin 20mg Tablets</span>
+                                <span class="refill-status status-active">Active</span>
+                            </div>
+                            <p>Dosage: Take 1 tablet daily</p>
+                            <p>Prescribed by: Dr. Michael Chen</p>
+                            <p>Last Filled: April 28, 2023</p>
+                            <p>Refills Remaining: 1</p>
+                            <button class="btn btn-sm btn-primary refill-btn">Request Refill</button>
+                        </div>
+                        
+                        <div class="prescription-item">
+                            <div class="prescription-header">
+                                <span class="med-name">Metformin 500mg Tablets</span>
+                                <span class="refill-status status-active">Active</span>
+                            </div>
+                            <p>Dosage: Take 1 tablet twice daily</p>
+                            <p>Prescribed by: Dr. Jennifer Martinez</p>
+                            <p>Last Filled: May 1, 2023</p>
+                            <p>Refills Remaining: 0</p>
+                            <button class="btn btn-sm btn-warning refill-btn">Request New Prescription</button>
+                        </div>
+                        
+                        <div class="prescription-item">
+                            <div class="prescription-header">
+                                <span class="med-name">Ventolin HFA Inhaler</span>
+                                <span class="refill-status status-expired">Expired</span>
+                            </div>
+                            <p>Dosage: Use 2 puffs as needed</p>
+                            <p>Prescribed by: Dr. Lisa Thompson</p>
+                            <p>Expired: April 15, 2023</p>
+                            <button class="btn btn-sm btn-warning">Renew Prescription</button>
+                        </div>
+                    </div>
+                    
+                    <div class="card" style="margin-top: 2rem;">
+                        <h2 class="section-title">Pharmacy Information</h2>
+                        <p>Your preferred pharmacy:</p>
+                        <div class="form-group">
+                            <select class="form-input">
+                                <option>MediCare Pharmacy - Main Hospital</option>
+                                <option>CVS Pharmacy - 123 Main St</option>
+                                <option>Walgreens - 456 Park Ave</option>
+                                <option>Add New Pharmacy</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary">Update Pharmacy</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <div class="container">
+            <p>© 2023 MediCare Hospital Network. All rights reserved. | <a href="#" style="color: var(--primary);">Privacy Policy</a> | <a href="#" style="color: var(--primary);">Terms of Service</a></p>
+            <p>For technical support, please call (555) 123-4567 or email support@medicarehospital.org</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // Remove active class from all items
+                document.querySelectorAll('.nav-item').forEach(i => {
+                    i.classList.remove('active');
+                });
+                
+                // Add active class to clicked item
+                this.classList.add('active');
+                
+                // Hide all views
+                document.querySelectorAll('.dashboard').forEach(view => {
+                    view.classList.add('hidden');
+                });
+                
+                // Show the selected view
+                const targetView = this.getAttribute('data-target');
+                if (targetView) {
+                    document.getElementById(targetView).classList.remove('hidden');
+                }
+            });
+        });
+        
+        // Quick action buttons
+        document.getElementById('schedule-btn').addEventListener('click', function() {
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            document.getElementById('appointment-view').previousElementSibling.classList.add('active');
+            
+            document.querySelectorAll('.dashboard').forEach(view => {
+                view.classList.add('hidden');
+            });
+            document.getElementById('appointment-view').classList.remove('hidden');
+        });
+        
+        document.getElementById('records-btn').addEventListener('click', function() {
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            document.getElementById('records-view').previousElementSibling.classList.add('active');
+            
+            document.querySelectorAll('.dashboard').forEach(view => {
+                view.classList.add('hidden');
+            });
+            document.getElementById('records-view').classList.remove('hidden');
+        });
+        
+        document.getElementById('refill-btn').addEventListener('click', function() {
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            document.getElementById('prescription-view').previousElementSibling.classList.add('active');
+            
+            document.querySelectorAll('.dashboard').forEach(view => {
+                view.classList.add('hidden');
+            });
+            document.getElementById('prescription-view').classList.remove('hidden');
+        });
+        
+        // Simulate backend interactions
+        document.querySelectorAll('.refill-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                document.getElementById('refill-success').classList.remove('hidden');
+                this.disabled = true;
+                this.textContent = "Request Submitted";
+                
+                // Scroll to top to show success message
+                window.scrollTo(0, 0);
+            });
+        });
+        
+        // Appointment form submission simulation
+        document.querySelector('#appointment-view .btn-primary').addEventListener('click', function() {
+            document.getElementById('appointment-success').classList.remove('hidden');
+            
+            // Scroll to top to show success message
+            window.scrollTo(0, 0);
+            
+            // Disable button after submission
+            this.disabled = true;
+            this.textContent = "Appointment Booked!";
+        });
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current time in date field
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 3);
+            
+            const formattedDate = tomorrow.toISOString().split('T')[0];
+            document.querySelector('#appointment-view input[type="date"]').value = formattedDate;
+            document.querySelector('#appointment-view input[type="date"]').min = formattedDate;
+        });
+    </script>
+</body>
+</html>
